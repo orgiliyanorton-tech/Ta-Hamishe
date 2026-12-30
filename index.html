@@ -1,0 +1,336 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <title>تا همیشه | یادمان جاویدنامان</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@100..900&display=swap">
+  <link rel="stylesheet" href="book.css">
+  <link rel="stylesheet" href="memorial-scene.css">
+  <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="ui.css">
+
+  <script src="assets/three.min.js"></script>
+  <script src="assets/gsap.min.js"></script>
+  <script src="assets/ScrollTrigger.min.js"></script>
+  <script src="assets/lenis.min.js"></script>
+  <script src="assets/anime.min.js"></script>
+</head>
+
+<body>
+
+  <svg class="svg-defs" width="0" height="0" aria-hidden="true">
+    <defs>
+      <radialGradient id="candleHalo" cx="50%" cy="50%" r="50%">
+        <stop offset="0%" stop-color="#ffd27a" stop-opacity=".85"/>
+        <stop offset="45%" stop-color="#ff9d3c" stop-opacity=".35"/>
+        <stop offset="100%" stop-color="#ff9d3c" stop-opacity="0"/>
+      </radialGradient>
+      <linearGradient id="candleWax" x1="0" y1="0" x2="1" y2="0">
+        <stop offset="0%" stop-color="#c9a97e"/>
+        <stop offset="45%" stop-color="#f3e3c6"/>
+        <stop offset="100%" stop-color="#b8935f"/>
+      </linearGradient>
+      <linearGradient id="candleFlameOuter" x1="0" y1="1" x2="0" y2="0">
+        <stop offset="0%" stop-color="#ff7a1a"/>
+        <stop offset="55%" stop-color="#ffb347"/>
+        <stop offset="100%" stop-color="#ffe9a8"/>
+      </linearGradient>
+      <radialGradient id="candleFlameCore" cx="50%" cy="65%" r="60%">
+        <stop offset="0%" stop-color="#fffbe8"/>
+        <stop offset="60%" stop-color="#ffd76a"/>
+        <stop offset="100%" stop-color="#ffb347" stop-opacity=".2"/>
+      </radialGradient>
+      <radialGradient id="footerGlow" cx="50%" cy="50%" r="50%">
+        <stop offset="0%" stop-color="#ffb347" stop-opacity=".55"/>
+        <stop offset="100%" stop-color="#ffb347" stop-opacity="0"/>
+      </radialGradient>
+      <linearGradient id="footerFlame" x1="0" y1="1" x2="0" y2="0">
+        <stop offset="0%" stop-color="#ff6a12"/>
+        <stop offset="55%" stop-color="#ffab3d"/>
+        <stop offset="100%" stop-color="#ffe9a8"/>
+      </linearGradient>
+    </defs>
+  </svg>
+
+  <canvas id="universe" aria-hidden="true"></canvas>
+
+  <svg class="grain" width="100%" height="100%" aria-hidden="true">
+    <filter id="noise">
+      <feTurbulence type="fractalNoise" baseFrequency=".82" numOctaves="3"/>
+    </filter>
+    <rect width="100%" height="100%" filter="url(#noise)"/>
+  </svg>
+
+  <header>
+    <a class="brand" href="#home">
+      <svg viewBox="0 0 40 60" fill="none">
+        <path d="M20 57 Q13 38 20 24" stroke="#c9a875" stroke-width="1.4"/>
+        <path d="M20 31 C-4 23 3 4 20 14 C36 -1 44 23 20 31Z" fill="#c43a32"/>
+        <path d="M20 29 Q15 18 20 10 Q28 18 20 29" fill="#ef6654"/>
+      </svg>
+      <span class="brand-text">تا همیشه<small>یادمان جاویدنامان</small></span>
+    </a>
+
+    <nav aria-label="بخش‌های صفحه">
+      <i class="nav-glider" aria-hidden="true"></i>
+      <a href="#home"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 11.500 12 5l8 6.500V19a1 1 0 0 1-1 1h-4v-5H9v5H5a1 1 0 0 1-1-1z"/></svg><span>آغاز</span></a>
+      <a href="#memory"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20s-7-4.300-7-9.500A3.800 3.800 0 0 1 12 8a3.800 3.800 0 0 1 7 2.500C19 15.700 12 20 12 20z"/></svg><span>یادمان</span></a>
+      <a href="#lights"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v4M12 16v4M4 12h4M16 12h4M6.500 6.500l2.500 2.500M15 15l2.500 2.500M17.500 6.500 15 9M9 15l-2.500 2.500"/></svg><span>نورها</span></a>
+      <a href="#names"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 7c-2-1.500-4.500-2-8-2v13c3.500 0 6 .5 8 2 2-1.500 4.500-2 8-2V5c-3.500 0-6 .5-8 2zM12 7v13"/></svg><span>نام‌ها</span></a>
+      <a href="#map"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s6.500-5.700 6.500-11a6.500 6.500 0 0 0-13 0C5.500 15.300 12 21 12 21z"/><circle cx="12" cy="10" r="2.300"/></svg><span>نقشه</span></a>
+    </nav>
+
+    <a class="head-candle" id="head-candle" href="#names">
+      <svg viewBox="0 0 24 30" aria-hidden="true">
+        <path class="hc-outer" d="M12 2C17 9 20 13 19 19 18 25 15 28 12 28 9 28 6 25 5 19 4 13 7 9 12 2Z"/>
+        <path class="hc-inner" d="M12 13C15 17 16 20 15 23 14 25.500 13 26.500 12 26.500 11 26.500 10 25.500 9 23 8 20 9 17 12 13Z"/>
+      </svg>
+      <span id="head-candle-text">شمع‌های من</span>
+      <b id="head-candle-count">۰</b>
+    </a>
+
+    <div class="progress" aria-hidden="true"><i id="progress-bar"></i></div>
+  </header>
+
+  <main>
+
+    <section class="hero" id="home">
+
+      <div class="hero-backdrop" aria-hidden="true">
+        <div class="hero-glow-main"></div>
+        <div class="hero-glow-crimson"></div>
+        <div class="hero-spotlight"></div>
+        <div class="hero-horizon"></div>
+      </div>
+
+      <div class="petals" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+
+      <div class="intro">
+        <div class="eyebrow">
+          <span>۱۸ و ۱۹ دی‌ماه ۱۴۰۴</span>
+          <i class="eyebrow-rule" aria-hidden="true"></i>
+          <span>یادمان جاویدنامان</span>
+        </div>
+
+        <h1>
+          تا
+          <span>همیشه</span>
+        </h1>
+
+        <p class="description">
+          برای آنان که نیستند،
+          <br>
+          و هنوز در تمام لحظه‌های ما حضور دارند.
+        </p>
+
+        <div class="hero-actions">
+          <a href="#names" class="primary">
+            <span>دفتر جاویدنامان</span>
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M6 13l6 6 6-6"/></svg>
+          </a>
+          <a href="#lights" class="secondary">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3c3.2 4.5 5 7.5 4.4 11.2-.5 3.1-2.2 5.3-4.4 5.3s-3.9-2.2-4.4-5.3C7 10.5 8.8 7.5 12 3Z"/></svg>
+            <span>هر نور، یک نام</span>
+          </a>
+        </div>
+
+        <div class="hero-memorial-bar" aria-label="خلاصهٔ یادمان">
+          <div class="hero-stat">
+            <strong id="hero-total">۳٬۷۶۰</strong>
+            <span>نام در دفتر</span>
+          </div>
+          <span class="hero-stat-sep" aria-hidden="true"></span>
+          <a href="#names" class="hero-stat hero-stat-candles" id="hero-candles-link">
+            <strong id="hero-candles">۰</strong>
+            <span>شمعِ روشن</span>
+          </a>
+          <span class="hero-stat-sep" aria-hidden="true"></span>
+          <button type="button" class="hero-whisper" id="hero-whisper" aria-label="جست‌وجوی این نام در دفتر">
+            <span class="whisper-meta">
+              <i class="whisper-dot" aria-hidden="true"></i>
+              <span class="whisper-label">به یادِ</span>
+            </span>
+            <span class="whisper-row">
+              <b id="hero-whisper-name">…</b>
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19 12H5M11 6l-6 6 6 6"/></svg>
+            </span>
+          </button>
+        </div>
+      </div>
+
+      <div class="flower">
+        <div class="flower-halo" aria-hidden="true"></div>
+
+        <svg class="orbit orbit-outer" viewBox="0 0 560 560" fill="none" aria-hidden="true">
+          <circle cx="280" cy="280" r="256" stroke="#d5b586" stroke-opacity=".35" stroke-width=".75"/>
+          <circle cx="280" cy="280" r="244" stroke="#d5b586" stroke-opacity=".28" stroke-width="5" stroke-dasharray="1 18.16"/>
+          <circle cx="280" cy="280" r="228" stroke="#d5b586" stroke-opacity=".2" stroke-width=".6" stroke-dasharray="3 10"/>
+          <path d="M280 18 L285 24 L280 30 L275 24 Z" fill="#f3d6a4"/>
+          <path d="M280 530 L285 536 L280 542 L275 536 Z" fill="#d5b586" fill-opacity=".6"/>
+          <path d="M18 280 L24 275 L30 280 L24 285 Z" fill="#d5b586" fill-opacity=".7"/>
+          <path d="M530 280 L536 275 L542 280 L536 285 Z" fill="#f3d6a4"/>
+        </svg>
+
+        <svg class="orbit orbit-inner" viewBox="0 0 500 500" fill="none" aria-hidden="true">
+          <circle cx="250" cy="250" r="186" stroke="#f0c78b" stroke-opacity=".42" stroke-width=".7" stroke-dasharray="28 14 4 14"/>
+          <circle cx="250" cy="250" r="168" stroke="#c43a32" stroke-opacity=".32" stroke-width=".6"/>
+          <circle cx="250" cy="64" r="3.5" fill="#ffd99a"/>
+          <circle cx="64" cy="250" r="2.5" fill="#d5b586"/>
+          <circle cx="436" cy="250" r="2.5" fill="#d5b586"/>
+          <circle cx="250" cy="436" r="2" fill="#c43a32"/>
+        </svg>
+
+        <div class="hero-embers" aria-hidden="true">
+          <i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i>
+        </div>
+
+        <img id="poppy" src="assets/poppy.png" alt="شقایق سرخ">
+      </div>
+
+      <a href="#memory" class="scroll-cue" id="scroll-cue" aria-label="رفتن به بخش بعدی">
+        <span class="scroll-line" aria-hidden="true"><i></i></span>
+        <span>ادامهٔ روایت</span>
+      </a>
+
+    </section>
+
+    <section class="poem" id="memory">
+      <div class="divider"></div>
+
+      <p class="verse">هر نام، یک زندگی بود.</p>
+      <p class="verse">یک صدا، یک لبخند،</p>
+      <p class="verse">یک جهانِ ناتمام.</p>
+      <p class="verse">
+        <em>و یک جای خالی، تا همیشه.</em>
+      </p>
+
+      <div class="divider"></div>
+    </section>
+
+    <section class="memorial-scene" id="lights" aria-labelledby="lights-title">
+      <div class="memorial-frame">
+        <div class="memorial-heading">
+          <h2 id="lights-title">هر نور، یک نام</h2>
+          <p>با اسکرول، روشنایی‌ها را دنبال کن.</p>
+        </div>
+        <div class="memorial-field">
+          <canvas id="memorial-particles" aria-hidden="true"></canvas>
+          <strong class="memorial-static" id="memorial-count">۳٬۷۶۰</strong>
+          <p id="memorial-name" class="memorial-name" aria-hidden="true" hidden></p>
+        </div>
+        <div class="memorial-controls">
+          <p id="memorial-caption">هر نقطه، یاد یک جاویدنام از دفتر است.</p>
+          <div class="memorial-steps" role="group" aria-label="صحنه‌های یادمان" hidden>
+            <button type="button" aria-pressed="true">نورها</button>
+            <button type="button" aria-pressed="false">شعله</button>
+            <button type="button" aria-pressed="false">شمار نام‌ها</button>
+          </div>
+          <a href="#names">رفتن به دفتر نام‌ها ↓</a>
+        </div>
+      </div>
+    </section>
+
+    <section class="book" id="names">
+
+      <h2>دفتر جاویدنامان</h2>
+
+      <p class="subtitle">نامی را انتخاب کن تا ردیف آن را در سند ببینی.<br>با لمس شمع کنار هر نام، نوری به یادش روشن کن.</p>
+      <a id="map-jump" class="source" href="#map">دیدن نقشهٔ شمع‌ها ↓</a>
+      <div class="toolbar" id="filters">
+        <input id="query" type="search" placeholder="جست‌وجوی نام یا نام خانوادگی…" enterkeyhint="search" autocomplete="off" aria-label="جست‌وجوی نام">
+        <select id="group" aria-label="انتخاب فهرست"><option value="all">هر دو فهرست</option><option value="main">فهرست اصلی</option><option value="extra">فهرست دوم</option></select>
+        <button id="mine" aria-pressed="false">شمع‌های من</button>
+      </div>
+      <p id="summary" role="status"></p>
+      <div id="list"></div>
+      <div class="toolbar" id="paging"><button id="prev">→ قبلی</button><input type="number" id="num" min="1" value="1" aria-label="صفحهٔ نتایج"><span id="total"></span><button id="next">بعدی ←</button></div>
+      <p class="subtitle">شمع‌ها فقط در همین مرورگر ذخیره می‌شوند.</p>
+      <p id="warning" role="alert"></p>
+      <p class="subtitle">بر اساس توضیح سند، فهرست کامل نیست و احتمال خطای املایی یا تکرار نام‌ها در بخش دوم وجود دارد. همهٔ ردیف‌ها به ترتیب سند حفظ شده‌اند.</p>
+      <a class="source" href="source.pdf" target="_blank" rel="noopener">مشاهدهٔ سند اصلی ↗</a>
+      <dialog data-lenis-prevent aria-labelledby="who">
+        <button id="close">بستن ×</button><h3 id="who"></h3><p id="ref"></p>
+        <div id="scan"><div><img id="paper" alt="صفحهٔ سند اصلی"><i></i></div></div>
+        <a class="source" id="original" target="_blank" rel="noopener">مشاهدهٔ صفحه در PDF ↗</a>
+      </dialog>
+    </section>
+
+    <section class="map-section" id="map">
+      <div class="eyebrow">از هر گوشهٔ ایران</div>
+      <h2>نورها، پراکنده در سراسر این سرزمین</h2>
+      <p class="subtitle">شمع‌ها در مکان ثبت‌شده در فهرست روشن می‌شوند؛ برای استان یا شهرستان، نشانگر در نقطهٔ نمایندهٔ همان منطقه است.</p>
+      <p id="map-activity" role="status"></p>
+
+      <div class="map-stage">
+        <canvas id="iran-map" aria-label="نقشهٔ سه‌بعدی ایران"></canvas>
+        <div id="map-labels" aria-hidden="true"></div>
+        <div class="map-fallback" id="map-fallback" hidden></div>
+        <div class="map-stat" role="status">
+          <b id="map-count">۰</b>
+          <span>شمع روی نقشه</span>
+          <a href="#names" id="map-invite" hidden>روشن کردن نخستین شمع</a>
+        </div>
+      </div>
+      <p class="map-hint">برای چرخاندن نقشه، آن را به چپ و راست بکش.</p>
+      <p id="map-unmapped" role="status"></p>
+      <details class="map-places" hidden>
+        <summary>مکان شمع‌های روشن</summary>
+        <ul id="map-places"></ul>
+      </details>
+    </section>
+
+  </main>
+
+  <footer>
+    <div class="ember-flame" aria-hidden="true">
+      <svg viewBox="0 0 60 90" fill="none">
+        <ellipse class="f-glow" cx="30" cy="48" rx="28" ry="32" fill="url(#footerGlow)"/>
+        <g class="f-outer">
+          <path pathLength="1" d="M30 8C42 24 48 36 44 50 41 60 36 65 30 65 24 65 19 60 16 50 12 36 18 24 30 8Z" fill="url(#footerFlame)"/>
+        </g>
+        <g class="f-inner">
+          <path pathLength="1" d="M30 30C36 39 38 47 35 54 33 59 31 61 30 61 29 61 27 59 25 54 22 47 24 39 30 30Z" fill="#fff3c9"/>
+        </g>
+        <path d="M30 65v6" stroke="#3a2f24" stroke-width="2" stroke-linecap="round"/>
+      </svg>
+      <span class="ember e1"></span>
+      <span class="ember e2"></span>
+      <span class="ember e3"></span>
+      <span class="ember e4"></span>
+    </div>
+
+    <h3>
+      تا وقتی نامی خوانده می‌شود،
+      <br>
+      <span>خاطره‌ای زنده است.</span>
+    </h3>
+
+    <small>
+      یادمان جاویدنامان · دی‌ماه ۱۴۰۴
+    </small>
+  </footer>
+
+  <button type="button" class="to-top" id="to-top" aria-label="بازگشت به بالای صفحه">
+    <svg class="to-top-ring" viewBox="0 0 48 48" aria-hidden="true">
+      <circle class="ring-track" cx="24" cy="24" r="21"/>
+      <circle class="ring-fill" id="to-top-progress" cx="24" cy="24" r="21"/>
+    </svg>
+    <svg class="to-top-arrow" viewBox="0 0 24 24" aria-hidden="true">
+      <path d="M12 19V5M6 11l6-6 6 6"/>
+    </svg>
+  </button>
+
+  <script src="main.js"></script>
+  <script src="names.js"></script>
+  <script src="memorial-scene.js"></script>
+  <script src="book.js"></script>
+  <script src="iran-geography.js"></script>
+  <script src="iran-map.js"></script>
+  <script src="ui.js"></script>
+</body>
+</html>

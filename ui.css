@@ -1,0 +1,1326 @@
+/* بهبودهای رابط کاربری؛ بعد از استایل‌های صفحه بارگذاری می‌شود */
+
+html {
+  scrollbar-gutter: stable;
+  scrollbar-color: #d5b58655 var(--bg);
+}
+
+html:has(dialog[open]) {
+  overflow: hidden;
+}
+
+::selection {
+  background: #d5b58655;
+  color: #fff;
+}
+
+/* ---------- سربرگ: کپسول شیشه‌ای شناور ---------- */
+header,
+header.scrolled {
+  top: 14px;
+  inset-inline: 0;
+  margin-inline: auto;
+  width: min(1180px, calc(100% - 48px));
+  height: 64px;
+  padding: 0 20px 0 10px;
+  display: grid;
+  grid-template-columns: 1fr auto 1fr;
+  gap: 12px;
+  border: 0;
+  background: none;
+  -webkit-backdrop-filter: none;
+  backdrop-filter: none;
+  transition: width .6s cubic-bezier(.2, .8, .2, 1);
+}
+
+header.scrolled {
+  width: min(960px, calc(100% - 48px));
+}
+
+/* شیشه روی شبه‌عنصر است تا نوار پایین موبایل بتواند به خود صفحه بچسبد */
+header::before {
+  content: '';
+  position: absolute;
+  z-index: -1;
+  inset: 0;
+  border: 1px solid #ffffff1a;
+  border-radius: 100px;
+  background: linear-gradient(145deg, #ffffff14, #ffffff05 45%, #d5b5860f), #0b121966;
+  -webkit-backdrop-filter: blur(20px) saturate(160%);
+  backdrop-filter: blur(20px) saturate(160%);
+  box-shadow: inset 0 1px 0 #ffffff2b, 0 12px 40px #00000040;
+  transition: background-color .5s;
+}
+
+header.scrolled::before {
+  background-color: #0b1219b8;
+}
+
+.progress {
+  position: absolute;
+  inset: auto 32px 0;
+  height: 2px;
+  border-radius: 2px;
+  overflow: hidden;
+}
+
+.brand {
+  justify-self: start;
+  white-space: nowrap;
+}
+
+.brand svg {
+  transform-origin: 50% 100%;
+  animation: brandSway 5s ease-in-out infinite alternate;
+  filter: drop-shadow(0 0 8px #c43a3266);
+}
+
+.brand-text {
+  line-height: 1.35;
+}
+
+.brand-text small {
+  display: block;
+  font-size: 11px;
+  font-weight: 300;
+  color: var(--gold);
+}
+
+@keyframes brandSway {
+  from { transform: rotate(-5deg); }
+  to { transform: rotate(6deg); }
+}
+
+nav {
+  position: relative;
+  gap: 2px;
+}
+
+nav a {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  padding: 9px 15px;
+  border-radius: 100px;
+  color: #cfd0d2;
+  white-space: nowrap;
+}
+
+nav svg {
+  width: 17px;
+  height: 17px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.5;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  opacity: .75;
+}
+
+nav a[aria-current] {
+  color: #ffe4b8;
+}
+
+nav a[aria-current] svg {
+  opacity: 1;
+  filter: drop-shadow(0 0 6px #ffb347);
+}
+
+.nav-glider {
+  position: absolute;
+  top: 0;
+  left: 0;
+  height: 100%;
+  border: 1px solid #f6c78155;
+  border-radius: 100px;
+  background: linear-gradient(#ffd9a02e, #ffb34714);
+  box-shadow: inset 0 1px 0 #ffffff2e, 0 4px 20px -6px #ffb34780;
+  transition: transform .5s cubic-bezier(.3, 1.25, .5, 1), width .4s ease;
+}
+
+.head-candle {
+  justify-self: end;
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  height: 44px;
+  padding-inline: 14px 8px;
+  border: 1px solid #d5b58640;
+  border-radius: 100px;
+  background: #d5b5860d;
+  font-size: 13px;
+  white-space: nowrap;
+}
+
+.head-candle:hover {
+  border-color: #f6c781aa;
+  background: #d5b58621;
+}
+
+.head-candle svg {
+  width: 15px;
+  height: 20px;
+  overflow: visible;
+}
+
+.hc-outer { fill: #6d655a; }
+.hc-inner { fill: #8d8374; }
+
+.hc-outer,
+.hc-inner {
+  transition: fill .6s;
+  transform-box: fill-box;
+  transform-origin: 50% 100%;
+}
+
+.head-candle.has-light .hc-outer {
+  fill: #ff9d3c;
+  animation: flameSway 1.8s ease-in-out infinite alternate;
+}
+
+.head-candle.has-light .hc-inner {
+  fill: #fff0bd;
+  animation: flameSway 1.3s ease-in-out infinite alternate-reverse;
+}
+
+.head-candle.has-light svg {
+  filter: drop-shadow(0 0 7px #ff9c30);
+}
+
+.head-candle b {
+  min-width: 28px;
+  padding: 2px 8px;
+  border-radius: 100px;
+  background: #d5b58626;
+  color: #ffe4b8;
+  font-weight: 600;
+  text-align: center;
+}
+
+/* شراره‌ای که از شمع روشن‌شده به سربرگ می‌رود */
+.fly-ember {
+  position: fixed;
+  z-index: 20;
+  top: -7px;
+  left: -7px;
+  width: 14px;
+  height: 14px;
+  border-radius: 50%;
+  pointer-events: none;
+  background: radial-gradient(circle, #fff8dc, #ffb347 45%, transparent 72%);
+  box-shadow: 0 0 22px 5px #ff9c3099;
+}
+
+/* ---------- گلبرگ‌های صفحهٔ آغاز ---------- */
+.petals {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+.petals i {
+  position: absolute;
+  top: -40px;
+  left: var(--x);
+  width: var(--s);
+  height: calc(var(--s) * .8);
+  border-radius: 70% 20% 65% 35%;
+  background: linear-gradient(135deg, #e2553f, #7f1c18);
+  opacity: 0;
+  animation: petalFall var(--t) linear var(--d) infinite;
+}
+
+.petals i:nth-child(1) { --x: 8%; --s: 13px; --t: 17s; --d: -3s; }
+.petals i:nth-child(2) { --x: 21%; --s: 9px; --t: 22s; --d: -14s; }
+.petals i:nth-child(3) { --x: 34%; --s: 16px; --t: 19s; --d: -9s; }
+.petals i:nth-child(4) { --x: 47%; --s: 8px; --t: 25s; --d: -20s; }
+.petals i:nth-child(5) { --x: 58%; --s: 12px; --t: 20s; --d: -6s; }
+.petals i:nth-child(6) { --x: 70%; --s: 9px; --t: 24s; --d: -17s; }
+.petals i:nth-child(7) { --x: 83%; --s: 14px; --t: 18s; --d: -11s; }
+.petals i:nth-child(8) { --x: 94%; --s: 10px; --t: 23s; --d: -1s; }
+
+@keyframes petalFall {
+  0% { opacity: 0; transform: translate(0, 0) rotate(0) rotateY(0); }
+  12% { opacity: .55; }
+  35% { transform: translate(50px, 37svh) rotate(130deg) rotateY(160deg); }
+  65% { opacity: .45; transform: translate(-25px, 70svh) rotate(250deg) rotateY(300deg); }
+  100% { opacity: 0; transform: translate(40px, 108svh) rotate(420deg) rotateY(480deg); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .petals { display: none; }
+}
+
+/* ---------- پدیدار شدن نرم تیترها ---------- */
+.reveal {
+  opacity: 0;
+  transform: translateY(28px);
+  filter: blur(8px);
+  transition: opacity 1s ease, transform 1s cubic-bezier(.2, .8, .2, 1), filter 1s ease;
+}
+
+.reveal.in {
+  opacity: 1;
+  transform: none;
+  filter: none;
+}
+
+/* ---------- صفحهٔ آغاز: تمام‌صفحهٔ سینمایی ---------- */
+.hero {
+  position: relative;
+  width: 100%;
+  min-height: 100svh;
+  grid-template-columns: minmax(0, 1.05fr) minmax(0, .95fr);
+  gap: clamp(20px, 3.5vw, 52px);
+  padding: clamp(84px, 10vh, 108px) clamp(5%, 8vw, 10%) clamp(48px, 6.5vh, 70px);
+}
+
+@media (min-width: 761px) and (min-height: 580px) {
+  .hero {
+    height: 100svh;
+  }
+}
+
+.hero-backdrop {
+  position: absolute;
+  inset: 0;
+  z-index: -2;
+  pointer-events: none;
+  overflow: hidden;
+}
+
+.hero-glow-main {
+  position: absolute;
+  inset: -12% -10% auto;
+  height: 78%;
+  background:
+    radial-gradient(ellipse 52% 48% at 78% 24%, rgba(213, 181, 134, .11), transparent 70%),
+    radial-gradient(ellipse 46% 42% at 24% 38%, rgba(36, 62, 86, .26), transparent 72%);
+  filter: blur(22px);
+}
+
+.hero-glow-crimson {
+  position: absolute;
+  top: 10%;
+  left: -4%;
+  width: min(56vw, 680px);
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(196, 58, 50, .2), rgba(168, 72, 34, .09) 42%, transparent 70%);
+  filter: blur(48px);
+  animation: haloBreath 9s ease-in-out infinite alternate;
+}
+
+.hero-spotlight {
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+  background: radial-gradient(560px circle at var(--hx, 50%) var(--hy, 45%), rgba(246, 206, 144, .1), transparent 64%);
+  transition: opacity .6s ease;
+}
+
+@media (hover: hover) {
+  .hero:hover .hero-spotlight {
+    opacity: 1;
+  }
+}
+
+.hero-horizon {
+  position: absolute;
+  inset: auto 0 0;
+  height: 150px;
+  background: linear-gradient(to bottom, transparent, rgba(9, 13, 18, .92));
+}
+
+.hero-horizon::after {
+  content: '';
+  position: absolute;
+  inset: auto 10% 0;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, rgba(213, 181, 134, .28) 50%, transparent);
+}
+
+.hero .intro {
+  position: relative;
+  z-index: 2;
+  max-width: 600px;
+}
+
+.hero .eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 14px;
+  margin-bottom: clamp(12px, 2.2vh, 22px);
+  font-size: 13px;
+  font-weight: 400;
+  letter-spacing: .2px;
+  color: rgba(236, 211, 170, .9);
+}
+
+.hero .eyebrow::before {
+  display: none;
+}
+
+.eyebrow-rule {
+  width: 34px;
+  height: 1px;
+  background: linear-gradient(90deg, rgba(213, 181, 134, .2), rgba(213, 181, 134, .85), rgba(213, 181, 134, .2));
+}
+
+.hero h1 {
+  font-size: clamp(54px, min(7.8vw, 13.5vh), 132px);
+  line-height: 1.18;
+  background: linear-gradient(180deg, #fffdf9 10%, #ded6c7 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  filter: drop-shadow(0 14px 32px rgba(0, 0, 0, .42));
+}
+
+.hero h1 span {
+  background: linear-gradient(110deg, #b8905a 0%, #f5dfb8 26%, #d5b586 50%, #fff4dc 72%, #b8905a 100%);
+  background-size: 220% 100%;
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  animation: goldShimmer 11s ease-in-out infinite;
+}
+
+@keyframes goldShimmer {
+  0%, 100% { background-position: 100% 50%; }
+  50% { background-position: 0% 50%; }
+}
+
+.description {
+  font-size: clamp(15px, min(1.35vw, 2.35vh), 20px);
+  line-height: 2.05;
+  margin: clamp(10px, 2vh, 20px) 0 clamp(18px, 3vh, 28px);
+  color: #cbcdd1;
+}
+
+.hero-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 14px;
+}
+
+.primary {
+  position: relative;
+  overflow: hidden;
+  gap: 12px;
+  padding: 14px 28px;
+  border: 1px solid rgba(255, 232, 194, .65);
+  background: linear-gradient(135deg, #e5c697 0%, #c69b61 100%);
+  color: #0e1217;
+  font-weight: 600;
+  box-shadow: inset 0 1px 0 rgba(255, 252, 242, .55), 0 14px 34px -12px rgba(213, 181, 134, .45);
+}
+
+.primary::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(115deg, transparent 20%, rgba(255, 255, 255, .48) 50%, transparent 80%);
+  transform: translateX(125%);
+  transition: transform .7s cubic-bezier(.2, .8, .2, 1);
+  pointer-events: none;
+}
+
+.primary:hover::before {
+  transform: translateX(-125%);
+}
+
+.primary:hover {
+  background: linear-gradient(135deg, #efd3a6 0%, #d3aa70 100%);
+  border-color: #fff0d1;
+  color: #090d12;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, .7), 0 18px 40px -10px rgba(213, 181, 134, .62);
+  transform: translateY(-2px);
+}
+
+.primary svg,
+.secondary svg {
+  width: 17px;
+  height: 17px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.9;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  transition: transform .35s ease;
+}
+
+.primary:hover svg {
+  transform: translateY(3px);
+}
+
+.primary:active,
+.secondary:active {
+  transform: translateY(0);
+}
+
+.secondary {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  padding: 14px 24px;
+  border: 1px solid rgba(255, 255, 255, .14);
+  border-radius: 100px;
+  font-size: 15px;
+  font-weight: 400;
+  color: #e3e0da;
+  background: rgba(255, 255, 255, .035);
+  -webkit-backdrop-filter: blur(12px);
+  backdrop-filter: blur(12px);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, .1);
+}
+
+.secondary svg {
+  color: #e6b775;
+}
+
+.secondary:hover {
+  border-color: rgba(213, 181, 134, .5);
+  background: rgba(213, 181, 134, .1);
+  color: #fff1d6;
+  transform: translateY(-2px);
+}
+
+.secondary:hover svg {
+  color: #ffb347;
+  transform: scale(1.08);
+}
+
+/* نوار معماری آمار و یادِ این لحظه در Hero */
+.hero-memorial-bar {
+  margin-top: clamp(18px, 3.2vh, 34px);
+  padding-top: clamp(12px, 2vh, 18px);
+  border-top: 1px solid rgba(213, 181, 134, .2);
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px clamp(16px, 2.4vw, 30px);
+  max-width: 100%;
+}
+
+.hero-stat {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  white-space: nowrap;
+}
+
+.hero-stat strong {
+  font-size: 21px;
+  font-weight: 700;
+  line-height: 1.2;
+  color: #f3d7aa;
+  letter-spacing: -.3px;
+}
+
+.hero-stat span {
+  font-size: 12px;
+  font-weight: 300;
+  color: var(--muted);
+}
+
+.hero-stat-candles:hover strong {
+  color: #ffe9c2;
+  text-shadow: 0 0 14px rgba(255, 179, 71, .5);
+}
+
+.hero-stat-sep {
+  width: 1px;
+  height: 30px;
+  background: linear-gradient(transparent, rgba(213, 181, 134, .3), transparent);
+}
+
+.hero-whisper {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 3px;
+  padding: 4px 10px;
+  margin-inline-start: -10px;
+  border: 0;
+  border-radius: 12px;
+  background: transparent;
+  text-align: right;
+  max-width: 100%;
+  min-width: 0;
+}
+
+.hero-whisper:hover {
+  background: rgba(213, 181, 134, .08);
+}
+
+.whisper-meta {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+}
+
+.whisper-dot {
+  width: 5px;
+  height: 5px;
+  flex-shrink: 0;
+  border-radius: 50%;
+  background: #ffb347;
+  box-shadow: 0 0 8px #ff9c30;
+}
+
+.whisper-label {
+  color: var(--muted);
+  font-size: 11.5px;
+  font-weight: 300;
+}
+
+.whisper-row {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  max-width: 100%;
+}
+
+.whisper-row svg {
+  width: 14px;
+  height: 14px;
+  flex-shrink: 0;
+  fill: none;
+  stroke: rgba(213, 181, 134, .65);
+  stroke-width: 1.7;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  transition: transform .3s ease, stroke .3s ease;
+}
+
+.hero-whisper:hover .whisper-row svg {
+  stroke: #ffe5bc;
+  transform: translateX(-4px);
+}
+
+#hero-whisper-name {
+  font-size: 14.5px;
+  font-weight: 500;
+  color: #f6dfc0;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  max-width: 210px;
+  transition: opacity .42s ease, transform .42s ease;
+}
+
+#hero-whisper-name.is-fading {
+  opacity: 0;
+  transform: translateY(-4px);
+}
+
+/* صحنهٔ گل شقایق و حلقه‌های نجومی */
+.flower {
+  isolation: isolate;
+  height: 100%;
+  min-height: 0;
+  perspective: 900px;
+}
+
+.flower::before {
+  display: none;
+}
+
+.flower-halo {
+  position: absolute;
+  width: min(94%, 560px);
+  aspect-ratio: 1;
+  border-radius: 50%;
+  pointer-events: none;
+  background:
+    radial-gradient(circle at 50% 45%, rgba(255, 179, 71, .14), rgba(196, 58, 50, .18) 36%, rgba(127, 33, 19, .05) 58%, transparent 74%);
+  filter: blur(28px);
+  animation: haloBreath 8s ease-in-out infinite alternate;
+}
+
+@keyframes haloBreath {
+  from { transform: scale(.95); opacity: .75; }
+  to { transform: scale(1.06); opacity: 1; }
+}
+
+.orbit-outer {
+  width: min(104%, 560px);
+  max-height: 76svh;
+  opacity: .54;
+}
+
+.orbit-inner {
+  width: min(80%, 425px);
+  max-height: 60svh;
+  opacity: .66;
+}
+
+#poppy {
+  height: min(76svh, 680px);
+  max-height: calc(100svh - 140px);
+  filter: drop-shadow(0 18px 42px rgba(185, 33, 21, .34)) drop-shadow(0 0 55px rgba(213, 181, 134, .12));
+}
+
+.hero-embers {
+  position: absolute;
+  inset: 8% 12%;
+  pointer-events: none;
+  overflow: visible;
+}
+
+.hero-embers i {
+  position: absolute;
+  left: var(--ex);
+  bottom: var(--ey);
+  width: var(--es);
+  height: var(--es);
+  border-radius: 50%;
+  background: radial-gradient(circle, #fff3c9, #ffb347 52%, transparent 75%);
+  box-shadow: 0 0 12px rgba(255, 166, 62, .85);
+  opacity: 0;
+  animation: heroEmberRise var(--et) linear var(--ed) infinite;
+}
+
+.hero-embers i:nth-child(1) { --ex: 28%; --ey: 18%; --es: 4px; --et: 6.2s; --ed: -.8s; --edx: -18px; }
+.hero-embers i:nth-child(2) { --ex: 42%; --ey: 26%; --es: 3px; --et: 7.4s; --ed: -3.1s; --edx: 14px; }
+.hero-embers i:nth-child(3) { --ex: 55%; --ey: 22%; --es: 5px; --et: 5.8s; --ed: -1.9s; --edx: -12px; }
+.hero-embers i:nth-child(4) { --ex: 64%; --ey: 32%; --es: 3px; --et: 8.1s; --ed: -5.2s; --edx: 20px; }
+.hero-embers i:nth-child(5) { --ex: 36%; --ey: 40%; --es: 4px; --et: 6.9s; --ed: -4.4s; --edx: -22px; }
+.hero-embers i:nth-child(6) { --ex: 50%; --ey: 34%; --es: 3.5px; --et: 7.2s; --ed: -2.6s; --edx: 16px; }
+.hero-embers i:nth-child(7) { --ex: 72%; --ey: 24%; --es: 4px; --et: 6.5s; --ed: -5.9s; --edx: -14px; }
+.hero-embers i:nth-child(8) { --ex: 22%; --ey: 30%; --es: 3px; --et: 7.8s; --ed: -.3s; --edx: 18px; }
+.hero-embers i:nth-child(9) { --ex: 46%; --ey: 14%; --es: 4.5px; --et: 8.4s; --ed: -6.7s; --edx: -10px; }
+.hero-embers i:nth-child(10) { --ex: 60%; --ey: 44%; --es: 3px; --et: 6.0s; --ed: -3.8s; --edx: 12px; }
+
+@keyframes heroEmberRise {
+  0% { opacity: 0; transform: translate(0, 0) scale(.5); }
+  18% { opacity: .9; }
+  70% { opacity: .5; }
+  100% { opacity: 0; transform: translate(var(--edx, 12px), -170px) scale(.2); }
+}
+
+/* راهنمای اسکرول پایین Hero */
+.scroll-cue {
+  position: absolute;
+  bottom: 20px;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 3;
+  display: inline-flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+  font-size: 11px;
+  font-weight: 300;
+  color: rgba(213, 181, 134, .78);
+  transition: opacity .5s ease, transform .5s ease, color .3s;
+}
+
+.scroll-cue:hover {
+  color: #ffe8c2;
+}
+
+.scroll-cue.hide {
+  opacity: 0;
+  pointer-events: none;
+  transform: translate(-50%, 10px);
+}
+
+.scroll-line {
+  position: relative;
+  width: 1px;
+  height: 32px;
+  background: rgba(213, 181, 134, .22);
+  overflow: hidden;
+}
+
+.scroll-line i {
+  position: absolute;
+  top: -14px;
+  left: 0;
+  width: 100%;
+  height: 14px;
+  background: linear-gradient(to bottom, transparent, #ffe4b8);
+  animation: scrollDrop 2.1s cubic-bezier(.4, 0, .2, 1) infinite;
+}
+
+@keyframes scrollDrop {
+  0% { transform: translateY(0); opacity: 0; }
+  25% { opacity: 1; }
+  85% { opacity: 1; }
+  100% { transform: translateY(48px); opacity: 0; }
+}
+
+/* فضای نرم بخش شعر */
+.poem {
+  position: relative;
+}
+
+.poem::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  background: radial-gradient(ellipse 50% 42% at 50% 50%, rgba(213, 181, 134, .07), transparent 72%);
+}
+
+/* ---------- دفتر نام‌ها ---------- */
+#filters {
+  padding: 10px;
+  border: 1px solid #ffffff14;
+  border-radius: 100px;
+  width: fit-content;
+  max-width: 100%;
+  background: linear-gradient(145deg, #ffffff12, #ffffff05);
+  -webkit-backdrop-filter: blur(18px) saturate(150%);
+  backdrop-filter: blur(18px) saturate(150%);
+  box-shadow: inset 0 1px 0 #ffffff1f, 0 18px 40px -22px #000;
+}
+
+#filters input {
+  background: #070b11a6;
+}
+
+#filters input:focus,
+#filters select:focus-visible {
+  outline: 0;
+  border-color: var(--gold);
+  box-shadow: 0 0 0 3px #d5b58633;
+}
+
+#filters select {
+  -webkit-appearance: none;
+  appearance: none;
+  cursor: pointer;
+  padding: 11px 20px 11px 44px;
+  background: #131a22 url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 8' fill='none' stroke='%23d5b586' stroke-width='1.7' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m1.500 1.500 4.500 4.500 4.500-4.500'/%3E%3C/svg%3E") no-repeat left 18px center / 12px 8px;
+  transition: border-color .3s, background-color .3s;
+}
+
+#filters select:hover {
+  border-color: var(--gold);
+  background-color: #1d232a;
+}
+
+#filters option {
+  background: #131a22;
+  color: var(--paper);
+}
+
+#filters button[aria-pressed=true] {
+  background: #d5b58626;
+  border-color: #d5b58699;
+}
+
+@media (min-width: 761px) and (min-height: 571px) {
+  #filters {
+    position: sticky;
+    top: 90px;
+    z-index: 5;
+  }
+
+  #summary {
+    scroll-margin-top: 82px;
+  }
+}
+
+.entry {
+  background: linear-gradient(145deg, #1a2634cc, #101923cc);
+  box-shadow: inset 0 1px 0 #ffffff0d;
+  transition: background .4s, border-color .3s, box-shadow .4s;
+}
+
+.entry:hover,
+.entry:focus-within {
+  border-color: #d5b58666;
+  box-shadow: inset 0 1px 0 #ffffff14, 0 14px 30px -20px #000;
+}
+
+/* نوری که نشانگر را روی کارت دنبال می‌کند */
+.entry {
+  position: relative;
+}
+
+.entry::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  opacity: 0;
+  background: radial-gradient(220px circle at var(--mx, 50%) var(--my, 50%), #ffcf8a21, transparent);
+  transition: opacity .4s;
+}
+
+@media (hover: hover) {
+  .entry:hover::after {
+    opacity: 1;
+  }
+}
+
+.entry .name {
+  line-height: 1.7;
+}
+
+.entry .lamp {
+  border-inline-start: 1px solid #d5b5861a;
+}
+
+.entry .lamp:hover .halo {
+  opacity: .4;
+}
+
+.entry .lamp:hover .wax,
+.entry .lamp:hover .wax-top {
+  opacity: .9;
+}
+
+.empty {
+  grid-column: 1 / -1;
+  padding: 44px 20px;
+  border: 1px dashed var(--border);
+  border-radius: 20px;
+  background: #ffffff05;
+  color: var(--muted);
+  line-height: 2.2;
+}
+
+.empty button {
+  margin-top: 14px;
+  padding: 9px 22px;
+  border-radius: 100px;
+  color: var(--gold);
+}
+
+.empty button:hover,
+#paging button:not(:disabled):hover {
+  background: #d5b58622;
+  border-color: var(--gold);
+}
+
+.entry.entry-focus {
+  border-color: rgba(246, 199, 129, .85);
+  box-shadow: 0 0 0 2px rgba(246, 199, 129, .24), 0 18px 40px -16px rgba(255, 179, 71, .55);
+}
+
+#scan {
+  border: 1px solid rgba(213, 181, 134, .16);
+  box-shadow: inset 0 0 0 1px rgba(0, 0, 0, .4), 0 16px 40px -22px rgba(0, 0, 0, .9);
+}
+
+/* ---------- پنجرهٔ سند ---------- */
+dialog {
+  background: linear-gradient(145deg, #1b2735e8, #0d141df2);
+  border-color: #ffffff1f;
+  box-shadow: inset 0 1px 0 #ffffff24, 0 40px 100px -20px #000;
+  overscroll-behavior: contain;
+}
+
+dialog::backdrop {
+  background: #02070db8;
+  -webkit-backdrop-filter: blur(8px);
+  backdrop-filter: blur(8px);
+}
+
+/* ---------- نقشه ---------- */
+.map-stat {
+  align-items: center;
+  background: #0b12198c;
+  -webkit-backdrop-filter: blur(16px) saturate(150%);
+  backdrop-filter: blur(16px) saturate(150%);
+  box-shadow: inset 0 1px 0 #ffffff1f, 0 14px 34px -18px #000;
+}
+
+.map-stat a {
+  margin-inline-start: 6px;
+  padding: 4px 14px;
+  border: 1px solid #d5b58666;
+  border-radius: 100px;
+  color: var(--gold);
+}
+
+.map-stat a:hover {
+  background: var(--gold);
+  color: #111;
+}
+
+.map-stat a[hidden] {
+  display: none;
+}
+
+.map-hint {
+  color: var(--muted);
+  font-size: 12px;
+  opacity: .8;
+}
+
+/* ---------- بازگشت به بالا با حلقهٔ پیشرفت ---------- */
+.to-top {
+  position: fixed;
+  z-index: 12;
+  left: 24px;
+  bottom: 24px;
+  width: 50px;
+  height: 50px;
+  padding: 0;
+  overflow: visible;
+  display: grid;
+  place-items: center;
+  border: 1px solid rgba(255, 255, 255, .14);
+  border-radius: 50%;
+  color: var(--gold);
+  background: linear-gradient(145deg, rgba(24, 35, 48, .86), rgba(11, 18, 25, .92));
+  -webkit-backdrop-filter: blur(16px) saturate(150%);
+  backdrop-filter: blur(16px) saturate(150%);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, .18), 0 10px 26px rgba(0, 0, 0, .55), 0 0 20px rgba(213, 181, 134, .1);
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+  transform: translateY(14px) scale(.92);
+  transition: opacity .35s ease, visibility .35s ease, transform .35s cubic-bezier(.2, .8, .2, 1), border-color .3s, box-shadow .3s;
+}
+
+.to-top.show {
+  opacity: 1;
+  visibility: visible;
+  pointer-events: auto;
+  transform: none;
+}
+
+.to-top:hover {
+  border-color: rgba(246, 199, 129, .72);
+  color: #ffe8c2;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, .26), 0 12px 28px rgba(0, 0, 0, .62), 0 0 24px rgba(255, 179, 71, .28);
+  transform: translateY(-3px);
+}
+
+.to-top:active {
+  transform: translateY(-1px) scale(.96);
+}
+
+.to-top-ring {
+  position: absolute;
+  inset: -1px;
+  width: calc(100% + 2px);
+  height: calc(100% + 2px);
+  overflow: visible;
+  transform: rotate(-90deg);
+  pointer-events: none;
+}
+
+.to-top-ring circle {
+  fill: none;
+}
+
+.to-top-ring .ring-track {
+  stroke: rgba(255, 255, 255, .08);
+  stroke-width: 1.8;
+}
+
+.to-top-ring .ring-fill {
+  stroke: #f3c887;
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-dasharray: 131.95;
+  stroke-dashoffset: 131.95;
+  transition: stroke-dashoffset .12s linear;
+}
+
+.to-top-arrow {
+  width: 19px;
+  height: 19px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  transition: transform .3s ease;
+}
+
+.to-top:hover .to-top-arrow {
+  transform: translateY(-2px);
+}
+
+/* ---------- موبایل ---------- */
+@media (max-width: 760px) {
+  header,
+  header.scrolled {
+    top: 10px;
+    width: calc(100% - 20px);
+    height: 56px;
+    padding: 0 16px 0 7px;
+    grid-template-columns: 1fr auto;
+  }
+
+  .head-candle {
+    height: 42px;
+    font-size: 12px;
+  }
+
+  /* ناوبری در دسترس انگشت شست، پایین صفحه */
+  nav {
+    position: fixed;
+    z-index: 1;
+    inset: auto 10px calc(10px + env(safe-area-inset-bottom));
+    gap: 0;
+    padding: 5px;
+    border: 1px solid #ffffff1f;
+    border-radius: 24px;
+    background: linear-gradient(145deg, #ffffff14, #ffffff05), #0b1219c7;
+    -webkit-backdrop-filter: blur(20px) saturate(160%);
+    backdrop-filter: blur(20px) saturate(160%);
+    box-shadow: inset 0 1px 0 #ffffff2b, 0 10px 36px #0009;
+    font-size: 11px;
+  }
+
+  nav a {
+    flex: 1;
+    min-width: 0;
+    flex-direction: column;
+    justify-content: center;
+    gap: 2px;
+    padding: 6px 2px;
+  }
+
+  nav svg {
+    width: 20px;
+    height: 20px;
+  }
+
+  .nav-glider {
+    top: 5px;
+    height: calc(100% - 10px);
+    border-radius: 19px;
+  }
+
+  footer {
+    padding-bottom: 130px;
+  }
+
+  .brand {
+    gap: 8px;
+    font-size: 17px;
+    white-space: nowrap;
+  }
+
+  .brand svg {
+    width: 24px;
+    height: 34px;
+  }
+
+  h1 {
+    font-size: clamp(52px, 17vw, 66px);
+  }
+
+  .flower {
+    min-height: 36svh;
+  }
+
+  #poppy {
+    height: 38svh;
+  }
+
+  #filters {
+    width: 100%;
+    border-radius: 26px;
+  }
+
+  #filters input {
+    width: 100%;
+    font-size: 16px; /* جلوگیری از بزرگ‌نمایی خودکار در iOS */
+  }
+
+  .map-stat {
+    bottom: 4px;
+  }
+
+  .to-top {
+    left: 14px;
+    bottom: calc(82px + env(safe-area-inset-bottom));
+    width: 44px;
+    height: 44px;
+  }
+
+  .to-top-arrow {
+    width: 17px;
+    height: 17px;
+  }
+}
+
+/* تیتر و نقشه با هم در یک قاب دیده شوند */
+.map-section {
+  padding-top: 40px;
+}
+
+.map-section .eyebrow {
+  margin-bottom: 6px;
+}
+
+.map-section h2 {
+  font-size: clamp(28px, min(4vw, 7vh), 60px);
+  margin-bottom: 4px;
+}
+
+.map-stage {
+  height: clamp(360px, calc(100svh - 310px), 700px);
+}
+
+/* نوار جست‌وجو روی نمایشگر پهن در یک ردیف */
+@media (min-width: 761px) {
+  #filters {
+    flex-wrap: nowrap;
+  }
+
+  #filters input {
+    width: 360px;
+    flex: 0 1 360px;
+    min-width: 0;
+  }
+
+  #filters button {
+    white-space: nowrap;
+  }
+}
+
+@media (max-width: 760px) {
+  .map-section {
+    padding-inline: 4%;
+  }
+
+  .map-section .subtitle {
+    font-size: 13px;
+  }
+
+  .map-stage {
+    height: clamp(320px, 48svh, 420px);
+  }
+}
+
+@media (min-width: 761px) and (max-width: 1020px) {
+  nav svg,
+  .brand-text small,
+  #head-candle-text {
+    display: none;
+  }
+
+  nav a {
+    padding-inline: 12px;
+  }
+}
+
+@media (min-width: 761px) and (max-height: 570px) {
+  header,
+  header.scrolled {
+    top: 6px;
+    height: 50px;
+  }
+
+  .head-candle {
+    height: 36px;
+  }
+}
+
+@media (max-width: 1100px) and (min-width: 761px) {
+  .to-top {
+    left: 14px;
+    bottom: 18px;
+    width: 44px;
+    height: 44px;
+  }
+}
+
+@media (max-width: 760px) {
+  .hero {
+    min-height: 100svh;
+    height: auto;
+    grid-template-columns: 1fr;
+    align-content: center;
+    padding: 76px 6% 106px;
+    gap: 14px;
+  }
+
+  .hero .intro {
+    max-width: 100%;
+  }
+
+  .hero .eyebrow {
+    font-size: 11.5px;
+    gap: 10px;
+    margin-bottom: 14px;
+  }
+
+  .eyebrow-rule {
+    width: 22px;
+  }
+
+  .hero-actions {
+    justify-content: center;
+    gap: 10px;
+  }
+
+  .primary,
+  .secondary {
+    padding: 12px 20px;
+    font-size: 13.5px;
+  }
+
+  .hero-memorial-bar {
+    justify-content: center;
+    padding-top: 16px;
+    margin-top: 22px;
+    gap: 12px 18px;
+  }
+
+  .hero-stat {
+    align-items: center;
+  }
+
+  .hero-stat strong {
+    font-size: 18px;
+  }
+
+  .hero-stat-sep:last-of-type {
+    display: none;
+  }
+
+  .hero-whisper {
+    width: 100%;
+    align-items: center;
+    margin-inline-start: 0;
+    text-align: center;
+  }
+
+  .scroll-cue {
+    display: none;
+  }
+
+  .flower {
+    min-height: 33svh;
+  }
+
+  #poppy {
+    height: 34svh;
+  }
+
+  .orbit-outer {
+    width: 78%;
+    max-height: 36svh;
+  }
+
+  .orbit-inner {
+    width: 60%;
+    max-height: 28svh;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hero-embers {
+    display: none;
+  }
+}
